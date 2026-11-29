@@ -5,15 +5,20 @@ import { useEffect, useRef } from 'react';
 import { getCompanyById } from '@data/companies';
 import { FadeInUp } from './animations';
 
-// 長江さん / 野口さん / 山田さん / ノリさん（nobodyknows＋）/ 伊藤さん
+// 臼井さん（YO!YO!YOSUKE）/ 木下さん（サボはる）/ 前田さん / 原さん / 山中さん
 // 画像は掲載企業カードと同じ企業のトップ画像（company.presidentImage, 620×440）。会社名・名前が画像に入っているので文字は載せない
 const HERO_IDS = [
-  'scrum',
-  'vital-core',
-  'nagoya-hs-soccer',
-  'nobodyknows',
-  'takaharu',
+  'tyk-promotion',
+  'saboharu',
+  'teara',
+  'kasugai-okashina',
+  'vital-core-yamanaka',
 ];
+
+// presidentImage が未設定の企業（掲載企業カードは動画）で使う画像
+const HERO_IMAGE_OVERRIDES: Record<string, string> = {
+  'kasugai-okashina': '/images/presidents/cards/kasugai-okashina.png',
+};
 
 // 1セットの幅が画面幅を下回ると右端に隙間ができるため、5人を2周ぶん並べて1セットとする
 const SET = [...HERO_IDS, ...HERO_IDS];
@@ -148,7 +153,7 @@ export default function HeroMarquee() {
                   <div className="aspect-[31/22] overflow-hidden rounded-[6px] bg-[#E0DDD8]">
                     <img
                       className="block w-full h-full object-cover rounded-[6px] [backface-visibility:hidden]"
-                      src={company?.presidentImage || `/images/presidents/hero/${id}.jpg`}
+                      src={company?.presidentImage || HERO_IMAGE_OVERRIDES[id] || `/images/presidents/hero/${id}.jpg`}
                       alt={company ? `${company.name} ${company.president}` : ''}
                       width={620}
                       height={440}
