@@ -350,11 +350,7 @@ export const companies: Company[] = [
   },
   {
     id: "prelune",
-    // 本番のみ非公開。確認プレビュー（VERCEL_ENV=preview）でのみ閲覧可能。再公開時はこの行を削除。
-    // 一覧ページは 'use client' なので data/companies.ts はクライアントにもバンドルされる。
-    // 無印 VERCEL_ENV はクライアントで undefined になるため NEXT_PUBLIC_ 付きを使う必要がある。
-    // フェイルセーフ: preview 以外（本番・値未取得）は非公開側へ倒す。
-    hidden: process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview",
+    hidden: true, // 本番・確認プレビューとも非公開（2026-11-29 ユーザー指示）。再掲載時はこの行を削除
     name: "プレリュンヌ",
     industry: "美容業",
     region: "愛知県",
@@ -3630,38 +3626,39 @@ export const companies: Company[] = [
 export const companiesNewestFirst: Company[] = [...companies].reverse();
 
 /**
- * トップページの掲載企業の並び順。
- * 著名人（topPickIds の順。PC 4列で1列目＝ノリさん・古田さん・長江さん、2列目〜＝でらっくす・ボーイズ、続いて陽介さん・伊藤さん）
- * → 指定順の企業（followIds）→ 動画がある企業 → 動画がない企業。動画あり／なしのグループ内は新しい順。
+ * トップページの掲載企業の並び順（PC 4列で左上から右へ、行ごとに指定）。
+ * ここに無い企業は、その後ろに動画あり → 動画なしの順（各グループ内は新しい順）で並ぶ。
  */
-const topPickIds = [
-  "nobodyknows",
-  "norida-garden",
-  "mainichi-shukatsu",
-  "scrum",
-  "nagoya-okoshi-honda",
-  "nagoya-okoshi-yoshihara",
-  "nagoya-okoshi-hiramatsu",
-  "nagoya-okoshi-tamura",
-  "nagoya-okoshi-tsujimoto",
-  "tyk-promotion",
-  "takaharu",
+const homeOrderIds = [
+  // 1段目
+  "nobodyknows", "scrum", "mainichi-shukatsu", "tyk-promotion",
+  // 2段目（でらっくす・ボーイズ）
+  "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura",
+  // 3段目
+  "nagoya-okoshi-tsujimoto", "teara", "p-loco-kobayashi", "p-loco-sasaki",
+  // 4段目
+  "alive", "lanchester-kasugai", "unagi", "yumesuta",
+  // 5段目
+  "forest-toyota", "saboharu", "takeyo", "kiso",
+  // 6段目
+  "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
+  // 7段目
+  "norida-garden", "vital-core-yamanaka", "takaharu", "nagoya-hs-soccer",
+  // 8段目
+  "kasugai-okashina", "takasago-electric", "sugiura-hatsujo", "pisaqua",
+  // 9段目
+  "herbzen-eva", "nukumori-no-izumi", "ainochikara", "hapikura",
+  // 10段目
+  "prizeout", "waon", "honic", "zen-7938",
+  // 11段目
+  "flytop", "aisei", "obihoku", "vital-core",
+  // 12段目
+  "sorairo",
 ];
-// 著名人に続けて並べる企業（前野さん・熊谷さん・飯田さん・幸地さん・サボはるさん・渡邉さん・松浦さん）
-const followIds = [
-  "unagi",
-  "lanchester-kasugai",
-  "yumesuta",
-  "forest-toyota",
-  "saboharu",
-  "takeyo",
-  "kiso",
-];
-const pinnedIds = [...topPickIds, ...followIds];
 export const companiesForHome: Company[] = [
-  ...pinnedIds.map((id) => companies.find((c) => c.id === id)).filter((c): c is Company => !!c),
-  ...companiesNewestFirst.filter((c) => !pinnedIds.includes(c.id) && c.videoUrl),
-  ...companiesNewestFirst.filter((c) => !pinnedIds.includes(c.id) && !c.videoUrl),
+  ...homeOrderIds.map((id) => companies.find((c) => c.id === id)).filter((c): c is Company => !!c),
+  ...companiesNewestFirst.filter((c) => !homeOrderIds.includes(c.id) && c.videoUrl),
+  ...companiesNewestFirst.filter((c) => !homeOrderIds.includes(c.id) && !c.videoUrl),
 ];
 
 export function getCompanyById(id: string): Company | undefined {
