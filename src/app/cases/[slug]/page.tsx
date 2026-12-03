@@ -349,6 +349,14 @@ export default async function CaseDetailPage({ params }: Props) {
 
                 <div className="space-y-5 max-lg:space-y-4">
                   {chapter.content.split("\n\n").map((paragraph, pi) => {
+                    // 「※」で始まる段落は注記（取材時点の補足など）として小さく表示
+                    if (paragraph.startsWith("※")) {
+                      return (
+                        <p key={pi} className="text-[13px] leading-[1.8] text-[#5A5A5A]">
+                          {renderTextWithLinks(paragraph)}
+                        </p>
+                      );
+                    }
                     if (paragraph.startsWith("——")) {
                       return (
                         <p key={pi} className="text-[16px] max-lg:text-[15px] leading-[2.0] font-bold text-[#1B2D4F]">
