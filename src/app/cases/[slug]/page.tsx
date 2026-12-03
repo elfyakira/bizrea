@@ -144,10 +144,10 @@ export default async function CaseDetailPage({ params }: Props) {
   const industryClass = industryColors[company.industry] || "bg-[#888888] text-white";
 
   // 応募ボタンを非表示にする企業
-  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano"].includes(company.id);
+  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki"].includes(company.id);
 
   // 問い合わせボタンを非表示にする企業
-  const hideContactButton = ["aisei", "sorairo", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto"].includes(company.id);
+  const hideContactButton = ["aisei", "sorairo", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "p-loco-kobayashi", "p-loco-sasaki"].includes(company.id);
 
   // 問い合わせボタンの遷移先をお問い合わせフォームにする企業
   const contactToForm = ["paluu", "sorairo", "aisei"].includes(company.id);
@@ -349,6 +349,14 @@ export default async function CaseDetailPage({ params }: Props) {
 
                 <div className="space-y-5 max-lg:space-y-4">
                   {chapter.content.split("\n\n").map((paragraph, pi) => {
+                    // 「※」で始まる段落は注記（取材時点の補足など）として小さく表示
+                    if (paragraph.startsWith("※")) {
+                      return (
+                        <p key={pi} className="text-[13px] leading-[1.8] text-[#5A5A5A]">
+                          {renderTextWithLinks(paragraph)}
+                        </p>
+                      );
+                    }
                     if (paragraph.startsWith("——")) {
                       return (
                         <p key={pi} className="text-[16px] max-lg:text-[15px] leading-[2.0] font-bold text-[#1B2D4F]">
