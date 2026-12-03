@@ -3717,7 +3717,7 @@ const homeOrderIds = [
   // 4段目
   "alive", "lanchester-kasugai", "unagi", "yumesuta",
   // 5段目
-  "forest-toyota", "saboharu", "takeyo", "kiso",
+  "forest-toyota", "saboharu", "takeyo", "kiso", "motherhood",
   // 6段目
   "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
   // 7段目
