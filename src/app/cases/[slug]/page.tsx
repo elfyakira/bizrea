@@ -144,10 +144,10 @@ export default async function CaseDetailPage({ params }: Props) {
   const industryClass = industryColors[company.industry] || "bg-[#888888] text-white";
 
   // 応募ボタンを非表示にする企業
-  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki", "motherhood"].includes(company.id);
+  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki", "motherhood", "egao-dagashiya"].includes(company.id);
 
   // 問い合わせボタンを非表示にする企業
-  const hideContactButton = ["aisei", "sorairo", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "p-loco-kobayashi", "p-loco-sasaki"].includes(company.id);
+  const hideContactButton = ["aisei", "sorairo", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "p-loco-kobayashi", "p-loco-sasaki", "egao-dagashiya"].includes(company.id);
 
   // 問い合わせボタンの遷移先をお問い合わせフォームにする企業
   const contactToForm = ["paluu", "sorairo", "aisei"].includes(company.id);
