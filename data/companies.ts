@@ -3960,28 +3960,30 @@ export const companiesNewestFirst: Company[] = [...companies].reverse();
 const homeOrderIds = [
   // 1段目
   "nobodyknows", "scrum", "mainichi-shukatsu", "tyk-promotion",
-  // 2段目（でらっくす・ボーイズ）
+  // 2段目
   "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura",
   // 3段目
   "nagoya-okoshi-tsujimoto", "teara", "p-loco-kobayashi", "p-loco-sasaki",
   // 4段目
-  "alive", "lanchester-kasugai", "unagi", "yumesuta",
+  "alive", "unagi-taidan", "lanchester-kasugai", "yumesuta",
   // 5段目
-  "forest-toyota", "saboharu", "takeyo", "kiso", "motherhood",
+  "forest-toyota", "saboharu", "unagi", "takeyo",
   // 6段目
-  "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
+  "kiso", "egao-dagashiya", "motherhood", "suzuki-hiroyuki",
   // 7段目
-  "norida-garden", "vital-core-yamanaka", "takaharu", "nagoya-hs-soccer",
+  "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
   // 8段目
-  "kasugai-okashina", "takasago-electric", "sugiura-hatsujo", "pisaqua",
+  "norida-garden", "vital-core-yamanaka", "takaharu", "nagoya-hs-soccer",
   // 9段目
-  "herbzen-eva", "nukumori-no-izumi", "ainochikara", "hapikura",
+  "kasugai-okashina", "takasago-electric", "sugiura-hatsujo", "pisaqua",
   // 10段目
-  "prizeout", "waon", "honic", "zen-7938",
+  "herbzen-eva", "nukumori-no-izumi", "ainochikara", "hapikura",
   // 11段目
-  "flytop", "aisei", "obihoku", "vital-core",
+  "prizeout", "waon", "honic", "zen-7938",
   // 12段目
-  "sorairo",
+  "flytop", "aisei", "obihoku", "sorairo",
+  // 13段目
+  "vital-core",
 ];
 export const companiesForHome: Company[] = [
   ...homeOrderIds.map((id) => companies.find((c) => c.id === id)).filter((c): c is Company => !!c),
