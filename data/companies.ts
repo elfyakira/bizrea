@@ -3851,8 +3851,9 @@ export const companies: Company[] = [
     ],
     photos: [],
     companyInfo: [
-      { label: "企業名", value: "春日井市議会議員　サイクルエージェント" },
+      { label: "企業名", value: "サイクルエージェント" },
       { label: "代表者", value: "鈴木 宏幸" },
+      { label: "肩書", value: "春日井市議会議員" },
       { label: "SNS", value: "https://www.instagram.com/cycle.agent/" },
     ],
   },
