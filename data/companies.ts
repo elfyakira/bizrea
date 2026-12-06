@@ -3791,6 +3791,7 @@ export const companies: Company[] = [
     employees: "",
     url: "",
     recruitmentUrl: "",
+    contactUrl: "https://cycle-agent.com/information/",
     leadText: "今年で市制83年を迎えた春日井市。財政は何とか黒字を維持しているものの、公共施設の老朽化や人口減少など、5年、10年先を見据えると厳しい課題を抱えています。元競輪選手の春日井市議会議員・鈴木宏幸さんが掲げるのは、教育と自転車を掛け合わせたまちづくり。高蔵寺ニュータウンの再生や企業誘致、地域密着型のスポーツチームの創設、救急・福祉の充実まで、春日井市の現状と未来への想いを伺いました。",
     interviewDate: "",
     videoId: "",
@@ -3850,8 +3851,9 @@ export const companies: Company[] = [
     ],
     photos: [],
     companyInfo: [
-      { label: "役職", value: "春日井市議会議員" },
-      { label: "氏名", value: "鈴木 宏幸" },
+      { label: "企業名", value: "春日井市議会議員　サイクルエージェント" },
+      { label: "代表者", value: "鈴木 宏幸" },
+      { label: "SNS", value: "https://www.instagram.com/cycle.agent/" },
     ],
   },
   {
