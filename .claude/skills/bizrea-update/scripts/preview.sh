@@ -37,6 +37,15 @@ open_browser() {
 case "${1:-}" in
   start)
     ID="${2:?企業idを指定してください（例: preview.sh start motherhood）}"
+    case "$REPO" in
+      /mnt/*)
+        if [ "${BIZREA_ALLOW_WSL_DEV:-0}" != "1" ]; then
+          echo "このリポジトリは Windows のドライブ（$REPO）にあります。"
+          echo "WSL から確認用サーバーを起動すると、Windows 側の npm run dev と .next が混ざって壊れることがあるため、起動しません。"
+          echo "代わりに、npx tsc --noEmit で型を確認し、staging に push してプレビューURLで確認してください（SKILL.md の「確認のしかた」参照）。"
+          exit 2
+        fi ;;
+    esac
     OPEN=1; [ "${3:-}" = "--no-open" ] && OPEN=0
     cd "$REPO"
     [ -d node_modules ] || npm ci --no-audit --no-fund
