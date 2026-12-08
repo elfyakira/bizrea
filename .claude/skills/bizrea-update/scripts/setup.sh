@@ -15,12 +15,18 @@ say "== 1. 必要なものの確認 =="
 for c in git curl node npm python3; do
   if command -v "$c" >/dev/null 2>&1; then say "  ○ $c"; else ng "$c が見つかりません"; fi
 done
-python3 -m venv --help >/dev/null 2>&1 || ng "python3-venv が必要です → sudo apt install python3-venv"
+# venv の本体は ensurepip の有無で分かる（--help は、パッケージが無くても通ってしまう）
+if ! python3 -c "import ensurepip, venv" >/dev/null 2>&1; then
+  PYV=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null || echo "3")
+  ng "Python の仮想環境用パッケージが無いようです → sudo apt install -y python${PYV}-venv"
+fi
 ldconfig -p 2>/dev/null | grep -q "libpango-1.0" || ng "紙面PDF用のライブラリが無いようです → sudo apt install libpango-1.0-0 libpangoft2-1.0-0"
 if [ "$NG" = "1" ]; then say "上の × を直してから、もう一度実行してください"; exit 1; fi
 
 say "== 2. Python の道具（$VENV）=="
-[ -d "$VENV" ] || python3 -m venv "$VENV" || { say "  × venv を作れませんでした"; exit 1; }
+# 前回、途中で止まった作りかけの環境（pip が無い）が残っていたら、消して作り直す
+if [ -d "$VENV" ] && [ ! -x "$VENV/bin/pip" ]; then say "  … 作りかけの環境を消して作り直します"; rm -rf "$VENV"; fi
+[ -d "$VENV" ] || python3 -m venv "$VENV" || { say "  × venv を作れませんでした"; rm -rf "$VENV"; exit 1; }
 "$VENV/bin/pip" install -q --upgrade pip
 "$VENV/bin/pip" install -q weasyprint pillow numpy "rembg[cpu]" || { say "  × インストールに失敗しました"; exit 1; }
 say "  ○ weasyprint / pillow / numpy / rembg"
