@@ -6,13 +6,14 @@
 
 スキル `bizrea-update`（`.claude/skills/bizrea-update/SKILL.md`）を使う。
 入力テンプレを出して、文字起こしを貼ってもらい、記事・画像・サイト反映まで進める。
-**人のOKが出るまで次の段階に進まない。本番（master）には「本番で」と言われるまで push しない。**
+**人のOKが出るまで次の段階に進まない。「本番で」と言われるまで push しない。**
 
 ## 守ること（全作業共通）
 
-- 本番の枝は `master`。pushするのは「本番で」と言われた後だけ。push前に `git fetch` して、`origin/master` が自分の作業開始時から動いていないか確認する。動いていたら取り込み直してから確認し直す
-- force push はしない
-- `staging`・`review-*` の枝は他の人が使っている。触らない
+- push は「本番で」と言われた後だけ。**push するのは今いる枝**（`git push origin HEAD`）。政さんの環境なら `staging`
+- **master には push しない**（master への反映は川﨑さんが行う）。`staging` と `master` は別の道に分かれているので、**merge も cherry-pick もしない**
+- push 前に `git fetch origin` して、origin の同じ枝が動いていないか確認する。force push はしない
+- `review-*` の枝は他の人が使っている。触らない（`staging` は、自分が今いる枝のときだけ使う）
 - 鍵・パスワード（FTP など）はこのリポジトリに入れない。政さんのパソコンの `~/.config/` に置く
 - 文字起こしにない事実を記事に足さない（詳細は `記事化ルール.md`）
 - 画面にウィンドウを出す操作（ブラウザを開く等）は、スキルの手順で決めた場面（ローカル確認）だけ行う
