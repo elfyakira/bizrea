@@ -28,11 +28,25 @@ description: Bizreaの掲載企業の追加・更新（インタビュー文字�
 | 1. 記事 | 記事を書く → **根拠の照合**（別のエージェントで1文ずつ。記事化ルール参照）→ 要点メモと記事を**一緒に**出す。要点メモの末尾に「変更の一覧」（省略・言い換え・選んだ語・修正）を**全件**と、根拠照合の結果を付ける | 読んで OK か「直して」 |
 | 2. 画像・ローカル確認 | 画像（TOPカード等）を用意し、`companies.ts` に追加 → `scripts/preview.sh` でサイトを起動して、ブラウザで自動で開く | 画面で記事・画像・カードをまとめて見て OK か「直して」 |
 
-2つ目のOKのあと、「本番で」と言われるまで push しない。言われたら `scripts/preview.sh stop` で確認用サーバーを止めてから、次のとおり push する。
+2つ目のOKのあと、「本番で」と言われるまで push しない。言われたら `scripts/preview.sh stop` で確認用サーバーを止めてから、次の順で進める。
 
-- **push するのは、今いる枝**（`git push origin HEAD`）。政さんの環境なら `staging`
-- **master には push しない**。master へ反映するのは川﨑さん（このスキルでは行わない）。`staging` と `master` は7月から別の道に分かれているので、**merge も cherry-pick もしない**
-- push の前に `git fetch origin` して、origin の同じ枝が自分の作業開始時から動いていないか確認する。動いていたら、取り込み直して、内容を確認してから進める。force push はしない
+**① 今いる枝に commit して push する**（政さんの環境なら `staging`）。`git fetch origin` して、origin の同じ枝が作業開始時から動いていないか確認する（動いていたら取り込み直して確認し直す）。
+
+**② master へ反映する。`staging` と `master` は7月から別の道に分かれているので、merge はしない。今回のコミットだけを cherry-pick する。**
+
+```
+git fetch origin
+W=$(mktemp -d); git worktree add --detach "$W" origin/master    # master の最新を、別の作業場に出す
+cd "$W"
+git cherry-pick <今回のコミット>…                              # 今回の企業の追加・修正のコミットだけ
+git diff --stat origin/master HEAD                              # 変更ファイルを確認する
+```
+
+- **確認**：変更ファイルが、`data/companies.ts`、`public/images/` の下、`src/app/cases/[slug]/page.tsx` のどれかだけであること。**ほかのファイルが混ざっていたら、push せず止めて人に聞く**（`.claude/` や `CLAUDE.md` は master に入れない）
+- cherry-pick で衝突したら、止めて人に伝える。勝手に解決しない
+- 問題なければ `git push origin HEAD:master`。push のあと、`cd` で元に戻り `git worktree remove "$W"` で作業場を片付ける
+- 「本番で」という言葉が、master への反映のOK。追加では聞かない。push したら、何を反映したか（コミットとファイル）を短く報告する
+- force push はしない。push が拒否されたら（origin/master が動いた）、`git fetch` して作業場の cherry-pick をやり直す
 
 ## 記事化
 
