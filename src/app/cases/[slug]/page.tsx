@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { companies, getCompanyById, type Company } from "@data/companies";
 import CaseTabs from "@/components/CaseTabs";
 import CaseTabText from "@/components/CaseTabText";
+import InterviewContent, { countQuestions } from "@/components/InterviewContent";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 // 企業情報でアイコン表示する SNS
@@ -13,6 +14,8 @@ const SNS_ICONS = [
   { name: "Facebook", pattern: /^https?:\/\/(www\.)?facebook\.com\//, icon: "/images/icons/facebook.svg" },
   { name: "YouTube", pattern: /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//, icon: "/images/icons/youtube.svg" },
   { name: "TikTok", pattern: /^https?:\/\/(www\.)?tiktok\.com\//, icon: "/images/icons/tiktok.svg" },
+  { name: "Threads", pattern: /^https?:\/\/(www\.)?threads\.(net|com)\//, icon: "/images/icons/threads.svg" },
+  { name: "note", pattern: /^https?:\/\/note\.com\//, icon: "/images/icons/note.svg" },
 ];
 
 type Props = {
@@ -111,29 +114,6 @@ const HERO_TITLES: Record<string, string> = {
   "nagoya-okoshi-tamura": "でらっくす・ボーイズ",
   "nagoya-okoshi-tsujimoto": "でらっくす・ボーイズ",
 };
-
-// 対談形式の記事で、段落頭の話者名（例「ノリさん：」）を太字にするためのパターン
-const SPEAKER_PATTERN = /^(.{1,12}さん)：/;
-
-// 本文中の URL をリンクにして表示する（末尾の句読点や閉じ括弧はリンクに含めない）
-const URL_PATTERN = /(https?:\/\/[^\s、。）」』]+)/g;
-function renderTextWithLinks(text: string) {
-  return text.split(URL_PATTERN).map((part, i) =>
-    /^https?:\/\//.test(part) ? (
-      <a
-        key={i}
-        href={part}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[#2F4C82] underline underline-offset-2 hover:text-accent transition-colors duration-200 break-all"
-      >
-        {part}
-      </a>
-    ) : (
-      part
-    )
-  );
-}
 
 export default async function CaseDetailPage({ params }: Props) {
   const { slug } = await params;
@@ -343,43 +323,16 @@ export default async function CaseDetailPage({ params }: Props) {
                   </div>
                 )}
 
-                <h2 id={`${idPrefix}chapter-${ci}`} className={`text-[22px] max-lg:text-[18px] font-bold text-[#222222] mb-5 max-lg:mb-4 scroll-mt-28 ${ci > 0 ? "mt-10" : ""}`}>
+                <h2 id={`${idPrefix}chapter-${ci}`} className={`text-[22px] max-lg:text-[19px] font-bold text-[#222222] leading-[1.5] mb-6 max-lg:mb-5 scroll-mt-28 ${ci > 0 ? "mt-16 max-lg:mt-12" : ""}`}>
                   {chapter.title}
                 </h2>
 
-                <div className="space-y-5 max-lg:space-y-4">
-                  {chapter.content.split("\n\n").map((paragraph, pi) => {
-                    // 「※」で始まる段落は注記（取材時点の補足など）として小さく表示
-                    if (paragraph.startsWith("※")) {
-                      return (
-                        <p key={pi} className="text-[13px] leading-[1.8] text-[#5A5A5A]">
-                          {renderTextWithLinks(paragraph)}
-                        </p>
-                      );
-                    }
-                    if (paragraph.startsWith("——")) {
-                      return (
-                        <p key={pi} className="text-[16px] max-lg:text-[15px] leading-[2.0] font-bold text-[#1B2D4F]">
-                          {renderTextWithLinks(paragraph)}
-                        </p>
-                      );
-                    }
-                    const speaker = paragraph.match(SPEAKER_PATTERN);
-                    if (speaker) {
-                      return (
-                        <p key={pi} className="text-[16px] max-lg:text-[15px] leading-[2.0] text-[#222222]">
-                          <span className="font-bold text-[#1B2D4F]">{speaker[1]}</span>
-                          {renderTextWithLinks(paragraph.slice(speaker[1].length))}
-                        </p>
-                      );
-                    }
-                    return (
-                      <p key={pi} className="text-[16px] max-lg:text-[15px] leading-[2.0] text-[#222222]">
-                        {renderTextWithLinks(paragraph)}
-                      </p>
-                    );
-                  })}
-                </div>
+                <InterviewContent
+                  content={chapter.content}
+                  firstQuestionNumber={
+                    1 + src.chapters.slice(0, ci).reduce((n, c) => n + countQuestions(c.content), 0)
+                  }
+                />
 
                 {src.quotes[ci] && (
                   <blockquote className="my-10 max-lg:my-6 border-l-[3px] border-accent pl-6">
