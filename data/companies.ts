@@ -3870,9 +3870,9 @@ const homeOrderIds = [
   // 3段目
   "nagoya-okoshi-tsujimoto", "teara", "p-loco-kobayashi", "p-loco-sasaki",
   // 4段目
-  "alive", "lanchester-kasugai", "unagi", "yumesuta",
+  "alive", "unagi-taidan", "lanchester-kasugai", "unagi", "yumesuta",
   // 5段目
-  "forest-toyota", "saboharu", "takeyo", "kiso", "motherhood",
+  "forest-toyota", "saboharu", "takeyo", "kiso", "egao-dagashiya", "motherhood",
   // 6段目
   "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
   // 7段目
