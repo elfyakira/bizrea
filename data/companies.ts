@@ -3846,7 +3846,7 @@ export const companies: Company[] = [
       { label: "名称", value: "一般社団法人Pay for World" },
       { label: "代表者", value: "毛利 規寛" },
       { label: "事業内容", value: "多世代の居場所「えがおの駄菓子屋」、子どもの居場所ネットワーク「IBASHO Station」、長野県飯田市地域おこし協力隊" },
-      { label: "SNS", value: "https://www.instagram.com/egao_dagashi/\nhttps://x.com/norimori_pfw" },
+      { label: "SNS", value: "https://www.instagram.com/egao_dagashi/\nhttps://www.facebook.com/share/1ETSHugQLX/\nhttps://www.threads.com/@egao_dagashi\nhttps://note.com/norimori_pfw" },
     ],
   },
 ];

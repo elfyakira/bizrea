@@ -13,6 +13,8 @@ const SNS_ICONS = [
   { name: "Facebook", pattern: /^https?:\/\/(www\.)?facebook\.com\//, icon: "/images/icons/facebook.svg" },
   { name: "YouTube", pattern: /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//, icon: "/images/icons/youtube.svg" },
   { name: "TikTok", pattern: /^https?:\/\/(www\.)?tiktok\.com\//, icon: "/images/icons/tiktok.svg" },
+  { name: "Threads", pattern: /^https?:\/\/(www\.)?threads\.(net|com)\//, icon: "/images/icons/threads.svg" },
+  { name: "note", pattern: /^https?:\/\/note\.com\//, icon: "/images/icons/note.svg" },
 ];
 
 type Props = {
