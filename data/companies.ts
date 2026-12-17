@@ -3695,7 +3695,7 @@ export const companies: Company[] = [
     president: "前野 祐一郎",
     catchphrase: "変わらない懐かしさを守りながら、次の時代へ。72年続く鰻屋が目指す、春日井で一番いい店",
     desc: "春日井で三代続く「鰻処まえの」の前野祐一郎さんと、インタビュアーのノリさんの対談。京都での修業、父との衝突、「秘伝」ではなく「相伝」という考え方、そして10年後に春日井で一番いい鰻屋を目指す想いを語る。",
-    image: "",
+    image: "/images/companies/unagi-taidan-thumbnail.jpg",
     presidentImage: "/images/presidents/cards/unagi-taidan.png",
     heroImage: "",
     founded: "",
@@ -3708,6 +3708,7 @@ export const companies: Company[] = [
     leadText: "春日井で三代続く鰻屋「鰻処まえの」。保育園の頃から鰻職人に憧れ、京都での6年間の修業を経て実家に戻った前野祐一郎さんは、今も現場で鰻を焼く職人です。父との衝突、技術も雰囲気も想いもすべてを伝える「相伝」という考え方、美味しさに負けない価値としての「懐かしさ」。72年続く店を守りながら、10年後に春日井で一番いい鰻屋を目指す想いを、インタビュアーのノリさんとの対談で語っていただきました。",
     interviewDate: "",
     videoId: "",
+    videoUrl: "https://assets.singgroup.biz/pv/bizrea_unagi_taidan.mp4",
     chapters: [
       {
         title: "職人の姿に憧れた、幼少期の原点",
