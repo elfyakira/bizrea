@@ -124,7 +124,7 @@ export default async function CaseDetailPage({ params }: Props) {
   const industryClass = industryColors[company.industry] || "bg-[#888888] text-white";
 
   // 応募ボタンを非表示にする企業
-  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki", "motherhood", "egao-dagashiya"].includes(company.id);
+  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki", "motherhood", "egao-dagashiya", "suzuki-hiroyuki"].includes(company.id);
 
   // 問い合わせボタンを非表示にする企業
   const hideContactButton = ["aisei", "sorairo", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "p-loco-kobayashi", "p-loco-sasaki"].includes(company.id);
@@ -420,11 +420,18 @@ export default async function CaseDetailPage({ params }: Props) {
           >
             {HERO_TITLES[company.id] ?? company.name}
           </h1>
-          {company.affiliation && (
+          {company.affiliation && (company.affiliationAsTitle ? (
+            <p
+              className="text-[36px] max-lg:text-[24px] font-medium text-white leading-[1.4]"
+              style={{ fontFamily: "'Noto Serif JP', serif" }}
+            >
+              {company.affiliation}
+            </p>
+          ) : (
             <p className="mt-2 text-[15px] max-lg:text-[13px] text-white/70">
               {company.affiliation}
             </p>
-          )}
+          ))}
           <p className="mt-3 text-[18px] max-lg:text-[15px] text-white/80">
             {company.personTabs && company.personTabs.length > 0 ? (
               <CaseTabText
