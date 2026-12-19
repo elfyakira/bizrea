@@ -4016,6 +4016,8 @@ export const companies: Company[] = [
     photos: [],
     companyInfo: [
       { label: "企業名", value: "株式会社Give Side 5" },
+      { label: "代表者", value: "田中 恒成" },
+      { label: "SNS", value: "https://x.com/KOsei530\nhttps://www.instagram.com/koseitanaka_5/" },
     ],
   },
 ];
