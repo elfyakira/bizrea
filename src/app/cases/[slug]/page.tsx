@@ -115,6 +115,9 @@ const HERO_TITLES: Record<string, string> = {
   "nagoya-okoshi-tsujimoto": "でらっくす・ボーイズ",
 };
 
+// 企業名の下の affiliation を、企業名と同じ大きさで出す企業
+const AFFILIATION_AS_TITLE = ["suzuki-hiroyuki"];
+
 export default async function CaseDetailPage({ params }: Props) {
   const { slug } = await params;
   const company = getCompanyById(slug);
@@ -420,11 +423,18 @@ export default async function CaseDetailPage({ params }: Props) {
           >
             {HERO_TITLES[company.id] ?? company.name}
           </h1>
-          {company.affiliation && (
+          {company.affiliation && (AFFILIATION_AS_TITLE.includes(company.id) ? (
+            <p
+              className="text-[36px] max-lg:text-[24px] font-medium text-white leading-[1.4]"
+              style={{ fontFamily: "'Noto Serif JP', serif" }}
+            >
+              {company.affiliation}
+            </p>
+          ) : (
             <p className="mt-2 text-[15px] max-lg:text-[13px] text-white/70">
               {company.affiliation}
             </p>
-          )}
+          ))}
           <p className="mt-3 text-[18px] max-lg:text-[15px] text-white/80">
             {company.personTabs && company.personTabs.length > 0 ? (
               <CaseTabText

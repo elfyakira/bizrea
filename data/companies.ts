@@ -3777,6 +3777,7 @@ export const companies: Company[] = [
   {
     id: "suzuki-hiroyuki",
     name: "春日井市議会議員",
+    affiliation: "サイクルエージェント",
     industry: "政治",
     region: "愛知県",
     president: "鈴木 宏幸",
