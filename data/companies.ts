@@ -3961,7 +3961,7 @@ export const companies: Company[] = [
     heroImage: "",
     founded: "",
     address: "",
-    business: "",
+    business: "ボクシングジム運営、ボクシング技術指導、フィットネス事業、人材育成",
     employees: "",
     url: "",
     recruitmentUrl: "",
@@ -4017,6 +4017,8 @@ export const companies: Company[] = [
     companyInfo: [
       { label: "企業名", value: "株式会社Give Side 5" },
       { label: "代表者", value: "田中 恒成" },
+      { label: "所在地", value: "〒507-0071\n岐阜県多治見市旭ヶ丘10丁目6-33\n多治見美濃焼卸センター協同組合会館 1F" },
+      { label: "事業内容", value: "ボクシングジム運営、ボクシング技術指導、フィットネス事業、人材育成" },
       { label: "SNS", value: "https://x.com/KOsei530\nhttps://www.instagram.com/koseitanaka_5/" },
     ],
   },
