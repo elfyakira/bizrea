@@ -22,6 +22,7 @@ export interface Company {
   videoUrl?: string;
   presidentImage?: string;
   affiliation?: string; // 企業名の下に添える所属など（例: nobodyknows＋ 所属メンバー）
+  affiliationAsTitle?: boolean; // true なら affiliation を企業名と同じ大きさで出す（記事ページの一番上・一覧カード）
   imagePosition?: string;
   listImage?: string;
   hidden?: boolean; // true の場合、一覧カードに表示しない（データは保持）
@@ -3778,6 +3779,7 @@ export const companies: Company[] = [
     id: "suzuki-hiroyuki",
     name: "春日井市議会議員",
     affiliation: "サイクルエージェント",
+    affiliationAsTitle: true,
     industry: "政治",
     region: "愛知県",
     president: "鈴木 宏幸",
