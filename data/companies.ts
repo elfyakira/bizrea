@@ -3965,6 +3965,7 @@ export const companies: Company[] = [
     employees: "",
     url: "",
     recruitmentUrl: "",
+    contactUrl: "https://giveside5.jp/",
     leadText: "世界4階級制覇を達成し、現在は地元・岐阜県多治見市でボクシングジムを運営する田中恒成さん。競技生活で培った考え方、子どもたちと向き合う姿勢、アスリートのセカンドキャリアへの想いを、ノリさんが伺いました。",
     interviewDate: "",
     videoId: "",
