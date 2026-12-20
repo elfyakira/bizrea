@@ -4120,7 +4120,7 @@ export const companies: Company[] = [
     catchphrase: "ヨガを通じて、働く人を元気に。幸せが家庭や地域へと循環する社会を目指して。",
     desc: "企業で働く方々の健康をサポートする一般社団法人日本企業ヨガ協会。代表理事の余吾千洋さんが、ヨガとの出会い、ヨガの哲学から学んだ生き方、健康経営の一環としてのヨガの提案、全国でのパートナーインストラクター育成への想いを語る。",
     image: "/images/companies/nihon-kigyo-yoga-hero.jpg",
-    imagePosition: "center 40%",
+    imagePosition: "center 50%",
     presidentImage: "/images/presidents/cards/nihon-kigyo-yoga.png",
     heroImage: "",
     founded: "",
