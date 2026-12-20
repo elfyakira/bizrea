@@ -4251,7 +4251,7 @@ export const companies: Company[] = [
     name: "幹遼太鼓",
     industry: "音楽",
     region: "愛知県",
-    president: "小林 幹太",
+    president: "和太鼓奏者 小林 幹太",
     catchphrase: "太鼓を軸に、笑顔を広げる。作業療法士として、和太鼓奏者として、挑戦を続ける理由",
     desc: "病院で作業療法士として働きながら、弟とともに「幹遼太鼓」として活動する小林幹太さんと、インタビュアーのノリさんの対談。和太鼓との出会い、兄弟での活動のきっかけ、漫才への挑戦、和太鼓を認知症予防に生かしたいという想いを語る。",
     image: "",
@@ -4319,6 +4319,7 @@ export const companies: Company[] = [
     photos: [],
     companyInfo: [
       { label: "名称", value: "幹遼太鼓" },
+      { label: "肩書", value: "和太鼓奏者" },
       { label: "所在地", value: "愛知県あま市七宝町鯰橋6-8-6" },
       { label: "事業内容", value: "和太鼓演奏・公演・イベント出演、和太鼓体験・ワークショップの企画実施" },
       { label: "SNS", value: "https://www.instagram.com/kantaiko0314/\nhttps://www.youtube.com/channel/UCnnetD8O4Rj2iC7JyQEYsEg" },
