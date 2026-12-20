@@ -4496,7 +4496,7 @@ export const companies: Company[] = [
     presidentImage: "/images/presidents/cards/movelife.png",
     heroImage: "",
     founded: "",
-    address: "〒487-0025 愛知県春日井市出川町2-8-19 CIビル1階",
+    address: "〒486-0952 愛知県春日井市追進町２丁目１−５",
     business: "運動教室・体操個人レッスン、出張体操、各種イベント企画、帯同カメラマン・写真撮影、いきものとのふれあい体験など",
     employees: "",
     url: "",
@@ -4553,7 +4553,7 @@ export const companies: Company[] = [
     companyInfo: [
       { label: "企業名", value: "株式会社むーぶらいふ" },
       { label: "代表者", value: "代表取締役社長 今井 裕之" },
-      { label: "所在地", value: "〒487-0025 愛知県春日井市出川町2-8-19 CIビル1階" },
+      { label: "所在地", value: "〒486-0952 愛知県春日井市追進町２丁目１−５" },
       { label: "事業内容", value: "運動教室・体操個人レッスン、出張体操、各種イベント企画、帯同カメラマン・写真撮影、いきものとのふれあい体験など" },
       { label: "関連教室", value: "フレスポ春日井内の体操・アクロバット教室「Hawk Gym」（2026年9月9日オープン、1歳半〜対応）" },
       { label: "SNS", value: "https://www.instagram.com/movelife0525/" },
