@@ -4503,11 +4503,11 @@ const homeOrderIds = [
   // 2段目
   "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura",
   // 3段目
-  "nagoya-okoshi-tsujimoto", "kanryo-daiko-kanta", "kanryo-daiko-ryota", "bilog", "teara", "p-loco-kobayashi", "p-loco-sasaki",
+  "nagoya-okoshi-tsujimoto", "kanryo-daiko-kanta", "kanryo-daiko-ryota", "teara", "p-loco-kobayashi", "p-loco-sasaki",
   // 4段目
   "alive", "unagi-taidan", "lanchester-kasugai", "yumesuta",
   // 5段目
-  "forest-toyota", "saboharu", "unagi", "takeyo",
+  "forest-toyota", "saboharu", "bilog", "unagi", "takeyo",
   // 6段目
   "herbzen-eva-2", "kiso", "nihon-kigyo-yoga", "nihon-kigyo-yoga-koga", "egao-dagashiya", "motherhood", "suzuki-hiroyuki",
   // 7段目
