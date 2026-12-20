@@ -4259,7 +4259,7 @@ export const companies: Company[] = [
     heroImage: "",
     founded: "",
     address: "愛知県あま市七宝町鯰橋6-8-6",
-    business: "",
+    business: "和太鼓演奏・公演・イベント出演、和太鼓体験・ワークショップの企画実施",
     employees: "",
     url: "",
     recruitmentUrl: "",
@@ -4320,6 +4320,7 @@ export const companies: Company[] = [
     companyInfo: [
       { label: "名称", value: "幹遼太鼓" },
       { label: "所在地", value: "愛知県あま市七宝町鯰橋6-8-6" },
+      { label: "事業内容", value: "和太鼓演奏・公演・イベント出演、和太鼓体験・ワークショップの企画実施" },
       { label: "SNS", value: "https://www.instagram.com/kantaiko0314/\nhttps://www.youtube.com/channel/UCnnetD8O4Rj2iC7JyQEYsEg" },
     ],
   },
