@@ -4195,7 +4195,7 @@ export const companies: Company[] = [
     catchphrase: "ヨガが変えた私の人生。今度は、働く人の心と体を支えたい",
     desc: "企業で働く方々の心と体の健康をサポートする一般社団法人日本企業ヨガ協会。理事の古賀奈子さんが、人生の挫折をきっかけに出会ったヨガ、ヨガ哲学に基づく企業ヨガと健康経営の視点、ヨガ講師が活躍できる環境づくりへの想いを語る。",
     image: "/images/companies/nihon-kigyo-yoga-koga-hero.jpg",
-    imagePosition: "center 20%",
+    imagePosition: "center 55%",
     presidentImage: "/images/presidents/cards/nihon-kigyo-yoga-koga.png",
     heroImage: "",
     founded: "",
