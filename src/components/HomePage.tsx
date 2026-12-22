@@ -161,7 +161,8 @@ export default function HomePage() {
             backgroundSize: "60px 60px",
           }}
         />
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 lg:px-10">
+        {/* 掲載企業のカードは、画面の左右に余白が出ないよう横幅の上限を設けない（両端だけ少し空ける） */}
+        <div className="relative z-10 w-full px-4 lg:px-10">
           <p className="text-[15px] max-lg:text-[13px] text-accent tracking-[0.15em] text-center">
             FEATURED
           </p>
