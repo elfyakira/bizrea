@@ -4032,13 +4032,13 @@ const homeOrderIds = [
   // 3段目
   "nagoya-okoshi-tsujimoto", "teara", "p-loco-kobayashi", "p-loco-sasaki",
   // 4段目
-  "alive", "unagi-taidan", "lanchester-kasugai", "unagi", "yumesuta",
+  "alive", "unagi-taidan", "lanchester-kasugai", "yumesuta",
   // 5段目
   "forest-toyota", "saboharu", "movelife", "takeyo", "kiso", "egao-dagashiya", "motherhood", "suzuki-hiroyuki",
   // 6段目
   "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
   // 7段目
-  "norida-garden", "vital-core-yamanaka", "takaharu", "nagoya-hs-soccer",
+  "norida-garden", "vital-core-yamanaka", "unagi", "takaharu", "nagoya-hs-soccer",
   // 8段目
   "kasugai-okashina", "takasago-electric", "sugiura-hatsujo", "pisaqua",
   // 9段目
