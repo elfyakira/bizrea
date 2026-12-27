@@ -4644,7 +4644,7 @@ export const companies: Company[] = [
     companyInfo: [
       { label: "役職", value: "春日井市議会議員" },
       { label: "氏名", value: "伊藤 杏奈" },
-      { label: "SNS", value: "https://www.instagram.com/annaito_/" },
+      { label: "SNS", value: "https://www.instagram.com/annaito_/\nhttps://www.threads.com/@annaito_\nhttps://x.com/itoanna107" },
     ],
   },
 ];
