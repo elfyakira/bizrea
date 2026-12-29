@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { companies, getCompanyById, type Company } from "@data/companies";
+import { companies, getCompanyById, type Company, type ChapterPhoto } from "@data/companies";
 import CaseTabs from "@/components/CaseTabs";
 import CaseTabText from "@/components/CaseTabText";
 import InterviewContent, { countQuestions } from "@/components/InterviewContent";
@@ -225,7 +225,7 @@ export default async function CaseDetailPage({ params }: Props) {
     imagePosition?: string;
     videoUrl?: string;
     videoId: string;
-    chapters: { title: string; content: string }[];
+    chapters: { title: string; content: string; photos?: ChapterPhoto[] }[];
     quotes: string[];
     photos: { src: string; caption: string }[];
   };
@@ -327,12 +327,35 @@ export default async function CaseDetailPage({ params }: Props) {
                   {chapter.title}
                 </h2>
 
-                <InterviewContent
-                  content={chapter.content}
-                  firstQuestionNumber={
-                    1 + src.chapters.slice(0, ci).reduce((n, c) => n + countQuestions(c.content), 0)
-                  }
-                />
+                {(() => {
+                  const body = (
+                    <InterviewContent
+                      content={chapter.content}
+                      firstQuestionNumber={
+                        1 + src.chapters.slice(0, ci).reduce((n, c) => n + countQuestions(c.content), 0)
+                      }
+                    />
+                  );
+                  if (!chapter.photos?.length) return body;
+                  // 章の写真：パソコンでは文章の右横に縦に並べ、スマホでは文章の下に2列で並べる。枠の大きさはすべて同じ
+                  return (
+                    <div className="lg:flex lg:items-start lg:gap-7">
+                      <div className="lg:flex-1 min-w-0">{body}</div>
+                      <div className="lg:w-[180px] flex-shrink-0 grid gap-4 max-lg:grid-cols-2 max-lg:gap-3 max-lg:mt-6">
+                        {chapter.photos.map((photo, pi) => (
+                          <div key={pi} className="aspect-square rounded-[4px] overflow-hidden bg-[#F6F4F1]">
+                            <img
+                              className={`w-full h-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
+                              src={photo.src}
+                              alt={photo.alt}
+                              loading="lazy"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {src.quotes[ci] && (
                   <blockquote className="my-10 max-lg:my-6 border-l-[3px] border-accent pl-6">
