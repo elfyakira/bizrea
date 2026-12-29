@@ -5,14 +5,14 @@ import { useEffect, useRef } from 'react';
 import { getCompanyById } from '@data/companies';
 import { FadeInUp } from './animations';
 
-// 臼井さん（YO!YO!YOSUKE）/ 木下さん（サボはる）/ 前田さん / 原さん / 山中さん
+// 古田さん（毎日が就活）/ 熊谷さん（ランチェスター経営春日井）/ 末永さん / LISAさん（春日井書道教室）/ 三井さん（アライブ）
 // 画像は掲載企業カードと同じ企業のトップ画像（company.presidentImage, 620×440）。会社名・名前が画像に入っているので文字は載せない
 const HERO_IDS = [
-  'tyk-promotion',
-  'saboharu',
-  'teara',
-  'kasugai-okashina',
-  'vital-core-yamanaka',
+  'mainichi-shukatsu',
+  'lanchester-kasugai',
+  'suenaga-kei',
+  'kasugai-shodo',
+  'alive',
 ];
 
 // presidentImage が未設定の企業（掲載企業カードは動画）で使う画像
