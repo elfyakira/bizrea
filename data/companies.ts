@@ -4762,7 +4762,7 @@ const homeOrderIds = [
   // 5段目
   "forest-toyota", "saboharu", "movelife", "bilog", "takeyo",
   // 6段目
-  "herbzen-eva-2", "kiso", "nihon-kigyo-yoga", "nihon-kigyo-yoga-koga", "egao-dagashiya", "motherhood", "suzuki-hiroyuki", "ito-anna", "gambader",
+  "herbzen-eva-2", "kiso", "gambader", "ito-anna", "nihon-kigyo-yoga", "nihon-kigyo-yoga-koga", "egao-dagashiya", "motherhood", "suzuki-hiroyuki",
   // 7段目
   "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
   // 8段目
