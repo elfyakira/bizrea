@@ -4752,20 +4752,19 @@ export const companiesNewestFirst: Company[] = [...companies].reverse();
  */
 const homeOrderIds = [
   // 1段目
-  "mainichi-shukatsu", "lanchester-kasugai", "suenaga-kei", "kasugai-shodo", "alive",
-  "tanaka-kosei", "nobodyknows", "scrum", "tyk-promotion",
+  "tanaka-kosei", "nobodyknows", "scrum", "mainichi-shukatsu", "tyk-promotion",
   // 2段目
   "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura",
   // 3段目
   "nagoya-okoshi-tsujimoto", "kanryo-daiko-kanta", "kanryo-daiko-ryota", "teara", "p-loco-kobayashi", "p-loco-sasaki",
   // 4段目
-  "unagi-taidan", "yumesuta",
+  "alive", "unagi-taidan", "lanchester-kasugai", "yumesuta",
   // 5段目
   "forest-toyota", "saboharu", "movelife", "bilog", "takeyo",
   // 6段目
   "herbzen-eva-2", "kiso", "gambader", "ito-anna", "nihon-kigyo-yoga", "nihon-kigyo-yoga-koga", "egao-dagashiya", "motherhood", "suzuki-hiroyuki",
   // 7段目
-  "naano", "kotomari-shihoshoshi",
+  "kasugai-shodo", "suenaga-kei", "naano", "kotomari-shihoshoshi",
   // 8段目
   "norida-garden", "vital-core-yamanaka", "unagi", "takaharu", "nagoya-hs-soccer",
   // 9段目
