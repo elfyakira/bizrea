@@ -170,7 +170,7 @@ export default function HomePage() {
             className="mt-3 text-[32px] max-lg:text-[22px] font-medium text-[#222222] text-center leading-[1.6]"
             style={{ fontFamily: "'Noto Serif JP', serif" }}
           >
-            掲載企業
+            掲載者一覧
           </h2>
           <div className="mt-14 max-lg:mt-10 grid grid-cols-4 max-lg:grid-cols-2 gap-5 max-lg:gap-3">
             {companiesForHome.filter((c) => !c.hidden).map((c) => (
