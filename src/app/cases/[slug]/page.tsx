@@ -123,6 +123,9 @@ export default async function CaseDetailPage({ params }: Props) {
   const regionClass = regionColors[company.region] || "bg-[#888888] text-white";
   const industryClass = industryColors[company.industry] || "bg-[#888888] text-white";
 
+  // 章ごとの写真がある記事か（右側の欄の追従をやめる）
+  const hasChapterPhotos = [company, ...(company.personTabs ?? [])].some((s) => s.chapters?.some((c) => c.photos?.length));
+
   // 応募ボタンを非表示にする企業
   const hideApplyButton = ["lanchester-kasugai", "vital-core-yamanaka", "saboharu", "p-loco-kobayashi", "p-loco-sasaki", "pisaqua", "nukumori-no-izumi", "tyk-promotion", "sugiura-hatsujo", "takaharu", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "scrum", "hapikura", "mainichi-shukatsu", "nobodyknows", "herbzen-eva", "nagoya-hs-soccer", "kasugai-okashina", "prizeout", "waon", "teara", "flytop", "aisei", "honic", "ainochikara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "naano", "suenaga-kei", "kasugai-shodo", "motherhood", "suzuki-hiroyuki", "egao-dagashiya", "tanaka-kosei", "herbzen-eva-2", "kanryo-daiko-kanta", "kanryo-daiko-ryota", "bilog", "movelife", "ito-anna", "gambader"].includes(company.id);
 
@@ -310,7 +313,7 @@ export default async function CaseDetailPage({ params }: Props) {
             )}
 
             {src.chapters.map((chapter, ci) => (
-              <div key={ci}>
+              <div key={ci} className="relative">
                 {ci > 0 && src.photos[ci - 1] && (
                   <div className="my-10 max-lg:my-6">
                     <div
@@ -327,35 +330,28 @@ export default async function CaseDetailPage({ params }: Props) {
                   {chapter.title}
                 </h2>
 
-                {(() => {
-                  const body = (
-                    <InterviewContent
-                      content={chapter.content}
-                      firstQuestionNumber={
-                        1 + src.chapters.slice(0, ci).reduce((n, c) => n + countQuestions(c.content), 0)
-                      }
-                    />
-                  );
-                  if (!chapter.photos?.length) return body;
-                  // 章の写真：パソコンでは文章の右横に縦に並べ、スマホでは文章の下に2列で並べる。枠の大きさはすべて同じ
-                  return (
-                    <div className="lg:flex lg:items-start lg:gap-7">
-                      <div className="lg:flex-1 min-w-0">{body}</div>
-                      <div className="lg:w-[180px] flex-shrink-0 grid gap-4 max-lg:grid-cols-2 max-lg:gap-3 max-lg:mt-6">
-                        {chapter.photos.map((photo, pi) => (
-                          <div key={pi} className="aspect-square rounded-[4px] overflow-hidden bg-[#F6F4F1]">
-                            <img
-                              className={`w-full h-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
-                              src={photo.src}
-                              alt={photo.alt}
-                              loading="lazy"
-                            />
-                          </div>
-                        ))}
+                <InterviewContent
+                  content={chapter.content}
+                  firstQuestionNumber={
+                    1 + src.chapters.slice(0, ci).reduce((n, c) => n + countQuestions(c.content), 0)
+                  }
+                />
+
+                {/* 章の写真：パソコンでは右側の欄（企業情報の下）に、この章の高さに合わせて2列で並べる。スマホでは文章の下。枠の大きさはすべて同じ */}
+                {chapter.photos && chapter.photos.length > 0 && (
+                  <div className="grid grid-cols-2 gap-5 max-lg:gap-3 max-lg:mt-6 lg:absolute lg:top-0 lg:left-[calc(100%+72px)] lg:w-[340px]">
+                    {chapter.photos.map((photo, pi) => (
+                      <div key={pi} className="aspect-square rounded-[4px] overflow-hidden bg-white shadow-sm">
+                        <img
+                          className={`w-full h-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading="lazy"
+                        />
                       </div>
-                    </div>
-                  );
-                })()}
+                    ))}
+                  </div>
+                )}
 
                 {src.quotes[ci] && (
                   <blockquote className="my-10 max-lg:my-6 border-l-[3px] border-accent pl-6">
@@ -520,7 +516,8 @@ export default async function CaseDetailPage({ params }: Props) {
 
           {/* ===== 右カラム: サイドバー ===== */}
           <aside className="lg:w-[340px] flex-shrink-0 max-lg:mt-10">
-            <div className="lg:sticky lg:top-28 space-y-6">
+            {/* 章の写真を右側の欄に並べる記事は、写真と重ならないよう欄をスクロールに追従させない */}
+            <div className={`${hasChapterPhotos ? "" : "lg:sticky lg:top-28 "}space-y-6`}>
               {/* リード文（リード文も公開日もない企業は枠ごと出さない） */}
               {(company.leadText || company.interviewDate) && (
               <div className="bg-white rounded-[4px] p-6 shadow-sm">
