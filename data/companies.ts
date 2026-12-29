@@ -4660,7 +4660,7 @@ export const companies: Company[] = [
     presidentImage: "/images/presidents/cards/gambader.png",
     heroImage: "",
     founded: "",
-    address: "",
+    address: "〒454-0984 愛知県名古屋市中川区供米田２丁目１１０１",
     business: "",
     employees: "",
     url: "https://gambader.jp/",
@@ -4732,6 +4732,7 @@ export const companies: Company[] = [
     companyInfo: [
       { label: "企業名", value: "株式会社Gambader" },
       { label: "代表者", value: "古賀 啓太" },
+      { label: "所在地", value: "〒454-0984 愛知県名古屋市中川区供米田２丁目１１０１" },
       { label: "Webサイト", value: "https://gambader.jp/" },
       { label: "SNS", value: "https://www.instagram.com/slacklineparkgambader/\nhttps://www.facebook.com/slacklinegambader/" },
     ],
