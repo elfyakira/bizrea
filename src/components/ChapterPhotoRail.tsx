@@ -7,7 +7,7 @@ type Group = { chapterId: string; photos: ChapterPhoto[] };
 
 const GAP = 24; // 写真のまとまり同士の最小のすき間（px）
 
-// 記事ページの右側の欄（企業情報の下）に、章ごとの写真を並べる（パソコンのみ）。
+// 記事ページの右側の欄（企業情報の下）に、章ごとの写真を欄の幅いっぱいで縦に並べる（パソコンのみ）。
 // 各まとまりは、その章の見出しの高さに合わせて置く。ただし企業情報の下より上や、前のまとまりと重なる位置には置かない
 export default function ChapterPhotoRail({ groups }: { groups: Group[] }) {
   const railRef = useRef<HTMLDivElement>(null);
@@ -44,7 +44,7 @@ export default function ChapterPhotoRail({ groups }: { groups: Group[] }) {
   return (
     <div ref={railRef} className="relative hidden lg:block">
       {groups.map((g) => (
-        <div key={g.chapterId} data-photo-group={g.chapterId} className="absolute left-0 right-0 grid grid-cols-2 gap-5">
+        <div key={g.chapterId} data-photo-group={g.chapterId} className="absolute left-0 right-0 grid grid-cols-1 gap-5">
           {g.photos.map((photo, pi) => (
             <div key={pi} className="aspect-square rounded-[4px] overflow-hidden bg-white shadow-sm">
               <img
