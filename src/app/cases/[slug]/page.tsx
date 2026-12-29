@@ -5,6 +5,7 @@ import { companies, getCompanyById, type Company, type ChapterPhoto } from "@dat
 import CaseTabs from "@/components/CaseTabs";
 import CaseTabText from "@/components/CaseTabText";
 import InterviewContent, { countQuestions } from "@/components/InterviewContent";
+import ChapterPhotoRail from "@/components/ChapterPhotoRail";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 // 企業情報でアイコン表示する SNS
@@ -123,8 +124,8 @@ export default async function CaseDetailPage({ params }: Props) {
   const regionClass = regionColors[company.region] || "bg-[#888888] text-white";
   const industryClass = industryColors[company.industry] || "bg-[#888888] text-white";
 
-  // 章ごとの写真がある記事か（右側の欄の追従をやめる）
-  const hasChapterPhotos = [company, ...(company.personTabs ?? [])].some((s) => s.chapters?.some((c) => c.photos?.length));
+  // 章ごとの写真を、パソコンでは右側の欄（企業情報の下）に並べる記事か（タブのある記事は対象外。章の下に出す）
+  const useChapterPhotoRail = !company.personTabs?.length && company.chapters.some((c) => c.photos?.length);
 
   // 応募ボタンを非表示にする企業
   const hideApplyButton = ["lanchester-kasugai", "vital-core-yamanaka", "saboharu", "p-loco-kobayashi", "p-loco-sasaki", "pisaqua", "nukumori-no-izumi", "tyk-promotion", "sugiura-hatsujo", "takaharu", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "scrum", "hapikura", "mainichi-shukatsu", "nobodyknows", "herbzen-eva", "nagoya-hs-soccer", "kasugai-okashina", "prizeout", "waon", "teara", "flytop", "aisei", "honic", "ainochikara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "naano", "suenaga-kei", "kasugai-shodo", "motherhood", "suzuki-hiroyuki", "egao-dagashiya", "tanaka-kosei", "herbzen-eva-2", "kanryo-daiko-kanta", "kanryo-daiko-ryota", "bilog", "movelife", "ito-anna", "gambader"].includes(company.id);
@@ -313,7 +314,7 @@ export default async function CaseDetailPage({ params }: Props) {
             )}
 
             {src.chapters.map((chapter, ci) => (
-              <div key={ci} className="relative">
+              <div key={ci}>
                 {ci > 0 && src.photos[ci - 1] && (
                   <div className="my-10 max-lg:my-6">
                     <div
@@ -337,9 +338,9 @@ export default async function CaseDetailPage({ params }: Props) {
                   }
                 />
 
-                {/* 章の写真：パソコンでは右側の欄（企業情報の下）に、この章の高さに合わせて2列で並べる。スマホでは文章の下。枠の大きさはすべて同じ */}
+                {/* 章の写真：スマホでは文章の下に2列で並べる（パソコンでは右側の欄に ChapterPhotoRail で並べる）。枠の大きさはすべて同じ */}
                 {chapter.photos && chapter.photos.length > 0 && (
-                  <div className="grid grid-cols-2 gap-5 max-lg:gap-3 max-lg:mt-6 lg:absolute lg:top-0 lg:left-[calc(100%+72px)] lg:w-[340px]">
+                  <div className={`grid grid-cols-2 gap-3 mt-6 ${useChapterPhotoRail ? "lg:hidden" : ""}`}>
                     {chapter.photos.map((photo, pi) => (
                       <div key={pi} className="aspect-square rounded-[4px] overflow-hidden bg-white shadow-sm">
                         <img
@@ -517,7 +518,7 @@ export default async function CaseDetailPage({ params }: Props) {
           {/* ===== 右カラム: サイドバー ===== */}
           <aside className="lg:w-[340px] flex-shrink-0 max-lg:mt-10">
             {/* 章の写真を右側の欄に並べる記事は、写真と重ならないよう欄をスクロールに追従させない */}
-            <div className={`${hasChapterPhotos ? "" : "lg:sticky lg:top-28 "}space-y-6`}>
+            <div className={`${useChapterPhotoRail ? "" : "lg:sticky lg:top-28 "}space-y-6`}>
               {/* リード文（リード文も公開日もない企業は枠ごと出さない） */}
               {(company.leadText || company.interviewDate) && (
               <div className="bg-white rounded-[4px] p-6 shadow-sm">
@@ -572,6 +573,15 @@ export default async function CaseDetailPage({ params }: Props) {
                 />
               ) : (
                 renderInfoBox("企業情報", company.companyInfo)
+              )}
+
+              {/* 章ごとの写真（パソコンのみ。各章の高さに合わせて並べる） */}
+              {useChapterPhotoRail && (
+                <ChapterPhotoRail
+                  groups={company.chapters.flatMap((c, ci) =>
+                    c.photos?.length ? [{ chapterId: `chapter-${ci}`, photos: c.photos }] : []
+                  )}
+                />
               )}
             </div>
           </aside>
