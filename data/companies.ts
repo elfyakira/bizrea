@@ -4611,7 +4611,7 @@ export const companies: Company[] = [
     presidentImage: "/images/presidents/cards/ito-anna.png",
     heroImage: "",
     founded: "",
-    address: "",
+    address: "春日井市杁ヶ島町８－６",
     business: "",
     employees: "",
     url: "",
@@ -4683,6 +4683,7 @@ export const companies: Company[] = [
     companyInfo: [
       { label: "役職", value: "春日井市議会議員" },
       { label: "氏名", value: "伊藤 杏奈" },
+      { label: "所在地", value: "春日井市杁ヶ島町８－６" },
       { label: "SNS", value: "https://www.instagram.com/annaito_/\nhttps://www.threads.com/@annaito_\nhttps://x.com/itoanna107\nhttps://www.facebook.com/annaitoanchobi/" },
     ],
   },
