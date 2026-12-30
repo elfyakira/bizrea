@@ -1,10 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { companies, getCompanyById, type Company } from "@data/companies";
+import { companies, getCompanyById, type Company, type ChapterPhoto } from "@data/companies";
 import CaseTabs from "@/components/CaseTabs";
 import CaseTabText from "@/components/CaseTabText";
 import InterviewContent, { countQuestions } from "@/components/InterviewContent";
+import ChapterPhotoRail from "@/components/ChapterPhotoRail";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 // 企業情報でアイコン表示する SNS
@@ -123,8 +124,11 @@ export default async function CaseDetailPage({ params }: Props) {
   const regionClass = regionColors[company.region] || "bg-[#888888] text-white";
   const industryClass = industryColors[company.industry] || "bg-[#888888] text-white";
 
+  // 章ごとの写真を、パソコンでは右側の欄（企業情報の下）に並べる記事か（タブのある記事は対象外。章の下に出す）
+  const useChapterPhotoRail = !company.personTabs?.length && company.chapters.some((c) => c.photos?.length);
+
   // 応募ボタンを非表示にする企業
-  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki", "motherhood", "egao-dagashiya", "suzuki-hiroyuki", "movelife", "tanaka-kosei", "kanryo-daiko-kanta", "bilog", "kanryo-daiko-ryota"].includes(company.id);
+  const hideApplyButton = ["suenaga-kei", "tyk-promotion", "nukumori-no-izumi", "takaharu", "lanchester-kasugai", "saboharu", "sugiura-hatsujo", "pisaqua", "sorairo", "prelune", "paluu", "kiso", "norida-garden", "vital-core", "vital-core-yamanaka", "herbzen-eva", "scrum", "mainichi-shukatsu", "kasugai-okashina", "nagoya-hs-soccer", "nobodyknows", "prizeout", "waon", "hapikura", "flytop", "aisei", "honic", "ainochikara", "teara", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "kasugai-shodo", "naano", "p-loco-kobayashi", "p-loco-sasaki", "motherhood", "egao-dagashiya", "suzuki-hiroyuki", "movelife", "tanaka-kosei", "kanryo-daiko-kanta", "bilog", "kanryo-daiko-ryota", "herbzen-eva-2"].includes(company.id);
 
   // 問い合わせボタンを非表示にする企業
   const hideContactButton = ["aisei", "sorairo", "kotomari-shihoshoshi", "nagoya-okoshi-honda", "nagoya-okoshi-yoshihara", "nagoya-okoshi-hiramatsu", "nagoya-okoshi-tamura", "nagoya-okoshi-tsujimoto", "p-loco-kobayashi", "p-loco-sasaki"].includes(company.id);
@@ -225,7 +229,7 @@ export default async function CaseDetailPage({ params }: Props) {
     imagePosition?: string;
     videoUrl?: string;
     videoId: string;
-    chapters: { title: string; content: string }[];
+    chapters: { title: string; content: string; photos?: ChapterPhoto[] }[];
     quotes: string[];
     photos: { src: string; caption: string }[];
   };
@@ -333,6 +337,22 @@ export default async function CaseDetailPage({ params }: Props) {
                     1 + src.chapters.slice(0, ci).reduce((n, c) => n + countQuestions(c.content), 0)
                   }
                 />
+
+                {/* 章の写真：スマホでは文章の下に2列で並べる（パソコンでは右側の欄に ChapterPhotoRail で並べる）。枠の大きさはすべて同じ */}
+                {chapter.photos && chapter.photos.length > 0 && (
+                  <div className={`grid grid-cols-2 gap-3 mt-6 ${useChapterPhotoRail ? "lg:hidden" : ""}`}>
+                    {chapter.photos.map((photo, pi) => (
+                      <div key={pi} className="aspect-square rounded-[4px] overflow-hidden bg-white shadow-sm">
+                        <img
+                          className={`w-full h-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {src.quotes[ci] && (
                   <blockquote className="my-10 max-lg:my-6 border-l-[3px] border-accent pl-6">
@@ -497,7 +517,8 @@ export default async function CaseDetailPage({ params }: Props) {
 
           {/* ===== 右カラム: サイドバー ===== */}
           <aside className="lg:w-[340px] flex-shrink-0 max-lg:mt-10">
-            <div className="lg:sticky lg:top-28 space-y-6">
+            {/* 章の写真を右側の欄に並べる記事は、写真と重ならないよう欄をスクロールに追従させない */}
+            <div className={`${useChapterPhotoRail ? "" : "lg:sticky lg:top-28 "}space-y-6`}>
               {/* リード文 */}
               <div className="bg-white rounded-[4px] p-6 shadow-sm">
                 <p className="text-[14px] leading-[1.9] text-[#222222]">
@@ -548,6 +569,15 @@ export default async function CaseDetailPage({ params }: Props) {
                 />
               ) : (
                 renderInfoBox("企業情報", company.companyInfo)
+              )}
+
+              {/* 章ごとの写真（パソコンのみ。各章の高さに合わせて並べる） */}
+              {useChapterPhotoRail && (
+                <ChapterPhotoRail
+                  groups={company.chapters.flatMap((c, ci) =>
+                    c.photos?.length ? [{ chapterId: `chapter-${ci}`, photos: c.photos }] : []
+                  )}
+                />
               )}
             </div>
           </aside>
